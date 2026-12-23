@@ -31,7 +31,7 @@
         <spring-boot.version>3.5.7</spring-boot.version>
         <!-- Must match the version actually published to ares-sdk's own GitHub Packages. -->
         <ares-sdk.version>1.0.0</ares-sdk.version>
-        <revision>1.0.1-beta2</revision>
+        <revision>1.0.1-beta3</revision>
     </properties>
 
     <distributionManagement>
