@@ -1,0 +1,26 @@
+{
+  "key": "bug-bounty",
+  "version": 1,
+  "level": "PROJECT",
+  "name": "Bug bounty",
+  "description": "Reports to triage, rules of engagement and scope of a bug bounty programme",
+  "defaultFor": [
+    {
+      "projectType": "BH",
+      "primary": true
+    }
+  ],
+  "widgets": [
+    {"type": "PROJECT_IDENTITY_STRIP", "x": 0, "y": 0, "w": 12, "h": 2},
+    {"type": "AQL_COUNT", "x": 0, "y": 2, "w": 3, "h": 2, "title": "Untriaged P0", "config": {"entity": "detection", "aql": "status == \"new\" AND priority == \"P0\"", "tone": "red"}},
+    {"type": "AQL_COUNT", "x": 3, "y": 2, "w": 3, "h": 2, "title": "Untriaged P1", "config": {"entity": "detection", "aql": "status == \"new\" AND priority == \"P1\"", "tone": "orange"}},
+    {"type": "AQL_COUNT", "x": 6, "y": 2, "w": 3, "h": 2, "title": "Untriaged", "config": {"entity": "detection", "aql": "status == \"new\""}},
+    {"type": "AQL_COUNT", "x": 9, "y": 2, "w": 3, "h": 2, "title": "Open findings", "config": {"entity": "finding", "aql": "isDraft == false AND status IN [open, in_review]"}},
+    {"type": "PROJECT_RULES_LIST", "x": 0, "y": 4, "w": 4, "h": 7},
+    {"type": "PROJECT_SCOPE_SUMMARY", "x": 4, "y": 4, "w": 4, "h": 7},
+    {"type": "AQL_CHART", "x": 8, "y": 4, "w": 4, "h": 7, "title": "Findings by status", "config": {"entity": "finding", "aql": "isDraft == false", "chartType": "bar", "groupByField": "status"}},
+    {"type": "AQL_LIST", "x": 0, "y": 11, "w": 8, "h": 7, "title": "Triage queue", "config": {"entity": "detection", "aql": "status == \"new\"", "sortField": "priority", "sortDir": "asc", "limit": 10}},
+    {"type": "AQL_CHART", "x": 8, "y": 11, "w": 4, "h": 7, "title": "Assets by type", "config": {"entity": "asset", "aql": "", "chartType": "bar", "groupByField": "type", "topN": 8}},
+    {"type": "AQL_CHART", "x": 0, "y": 18, "w": 12, "h": 5, "title": "Findings per month", "config": {"entity": "finding", "aql": "isDraft == false", "chartType": "bar_stacked", "groupByField": "createdAt", "dateBucket": "month", "seriesField": "priority"}}
+  ]
+}
